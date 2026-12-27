@@ -1,301 +1,170 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Portfólio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        body {
-            background-color: #0a0a0a;
-            color: #ffffff;
-            scroll-behavior: smooth;
-        }
-        #particles-js {
-            position: fixed;
-            width: 100%;
-            height: 100%;
-            top: 0;
-            left: 0;
-            z-index: -1;
-        }
-        .scroll-down {
-            position: absolute;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            animation: bounce 1.5s infinite;
-        }
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
-        .glow-text {
-            text-shadow: 0 0 10px #a855f7, 0 0 20px #9333ea;
-        }
-        .glow-name {
-            text-shadow: 0 0 10px #eaeaeb, 0 0 20px #fdfdfd;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabriel Carlos | Engenheiro de Dados</title>
+<meta name="description" content="Portfólio de Gabriel Carlos, Engenheiro de Dados Sênior em Florianópolis: machine learning, streaming e data lake com dados públicos.">
+<meta name="theme-color" content="#0a0b10">
+<link rel="canonical" href="https://gbcode98.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gbcode98.github.io/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Gabriel Carlos | Engenheiro de Dados">
+<meta property="og:description" content="Projetos de machine learning, streaming e data lake com dados públicos, com código aberto.">
+<meta property="og:image" content="https://gbcode98.github.io/img/capa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<script src="idioma.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="estilo.css">
 </head>
-<body class="font-sans" onload="AOS.init();">
-    <div id="particles-js"></div>
-    
-    <!-- Novo Cabeçalho Animado -->
-    <header class="h-screen flex flex-col justify-center items-center text-center relative">
-        <h1 class="text-5xl font-bold text-purple-500 glow-text">
-            I'm <span id="typing-name"></span>
-        </h1>
-        <p id="typing-text" class="text-2xl text-gray-300 glow-name mt-4"></p>
-        <div class="scroll-down text-purple-500 text-2xl glow-text">
-            <i class="fas fa-chevron-down"></i>
-        </div>
-    </header>
+<body>
+<a class="pular" href="#projetos"><span lang="pt">Ir para os projetos</span><span lang="en">Skip to projects</span></a>
 
-    
-    
-    <script>
-    const roles = ["Data Engineer", "Data Analyst", "Developer"];
-    let index = 0;
-    let charIndex = 0;
-    const typingText = document.getElementById("typing-text");
-    let isDeleting = false;
+<header class="topo">
+  <a class="marca" href="#inicio">gbcode98</a>
+  <nav>
+    <a href="#projetos"><span lang="pt">Projetos</span><span lang="en">Projects</span></a>
+    <a href="#experiencia"><span lang="pt">Experiência</span><span lang="en">Experience</span></a>
+    <a href="#tecnologias"><span lang="pt">Tecnologias</span><span lang="en">Tech stack</span></a>
+    <a href="#contato"><span lang="pt">Contato</span><span lang="en">Contact</span></a>
+  </nav>
+  <button id="idioma" type="button"><span lang="pt"><span aria-hidden="true">EN</span><span class="oculto">Ver em inglês</span></span><span lang="en"><span aria-hidden="true">PT</span><span class="oculto">View in Portuguese</span></span></button>
+</header>
 
-    function typeEffect() {
-        if (charIndex < roles[index].length && !isDeleting) {
-            typingText.innerHTML += roles[index].charAt(charIndex);
-            charIndex++;
-            setTimeout(typeEffect, 100);
-        } else if (charIndex > 0 && isDeleting) {
-            typingText.innerHTML = roles[index].substring(0, charIndex - 1);
-            charIndex--;
-            setTimeout(typeEffect, 50);
-        } else {
-            isDeleting = !isDeleting;
-            if (!isDeleting) index = (index + 1) % roles.length;
-            setTimeout(typeEffect, 1000);
-        }
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-        typeEffect();
-        typeName();
-    });
-
-    const nameElement = document.getElementById("typing-name");
-    const nameText = "Gabriel - gbcode98";
-    let nameIndex = 0;
-
-    function typeName() {
-        if (nameIndex < nameText.length) {
-            nameElement.textContent += nameText.charAt(nameIndex);
-            nameIndex++;
-            setTimeout(typeName, 150); 
-        }
-    }
-    </script>
-
-<section id="sobre" class="p-10 text-center" data-aos="fade-up">
-    <h2 class="text-3xl font-bold text-purple-500 glow-text mb-6">Sobre Mim/About me</h2>
-    <div class="bg-gray-900 border border-purple-500 p-6 rounded-lg shadow-md hover:shadow-purple-500/50 transition duration-300 max-w-2xl mx-auto">
-       
-        <div class="text-gray-300 text-lg space-y-3">
-            <p class="flex items-center"><i class="fas fa-user-graduate text-purple-400 mr-2"></i> Graduado em Gestão da Tecnologia da Informação</p>
-            <p class="flex items-center"><i class="fas fa-brain text-purple-400 mr-2"></i> Aprendo com facilidade e possuo experiência em:</p>
-            <ul class="list-disc list-inside space-y-2 text-left">
-                <li><i class="fas fa-database text-purple-400 mr-2"></i> Banco de dados relacionais</li>
-                <li><i class="fas fa-file-medical text-purple-400 mr-2"></i> Sistema de prontuário eletrônico</li>
-                <li><i class="fas fa-chart-line text-purple-400 mr-2"></i> Análise de dados para monitoramento de qualidade</li>
-                <li><i class="fas fa-tools text-purple-400 mr-2"></i> Ferramentas: Python, SQL, Power BI, Metabase, Rundeck, Grafana</li>
-                <li><i class="fas fa-lightbulb text-purple-400 mr-2"></i> Compromisso com inovação e melhoria contínua</li>
-            </ul>
-        </div>
-
-        
-        <div class="my-6 border-t border-purple-500"></div>
-
-       
-        <div class="text-gray-300 text-lg space-y-3">
-            <p class="flex items-center"><i class="fas fa-user-graduate text-purple-400 mr-2"></i> Graduated in Information Technology Management</p>
-            <p class="flex items-center"><i class="fas fa-brain text-purple-400 mr-2"></i> Quick learner with experience in:</p>
-            <ul class="list-disc list-inside space-y-2 text-left">
-                <li><i class="fas fa-database text-purple-400 mr-2"></i> Relational databases</li>
-                <li><i class="fas fa-file-medical text-purple-400 mr-2"></i> Electronic health record systems</li>
-                <li><i class="fas fa-chart-line text-purple-400 mr-2"></i> Data analysis for service quality monitoring</li>
-                <li><i class="fas fa-tools text-purple-400 mr-2"></i> Tools: Python, SQL, Power BI, Metabase, Rundeck, Grafana</li>
-                <li><i class="fas fa-lightbulb text-purple-400 mr-2"></i> Commitment to continuous improvement and innovation</li>
-            </ul>
-        </div>
-    </div>
+<main>
+<section class="abertura" id="inicio">
+  <canvas id="particulas" aria-hidden="true"></canvas>
+  <div class="caixa">
+    <h1>Gabriel Carlos</h1>
+    <p class="papel"><span class="oculto"><span lang="pt">Engenheiro de Dados Sênior</span><span lang="en">Senior Data Engineer</span></span><span id="papel" aria-hidden="true"><span lang="pt">Engenheiro de Dados Sênior</span><span lang="en">Senior Data Engineer</span></span></p>
+    <p class="resumo" lang="pt">Trabalho na Radar Saúde, em Florianópolis, com Python, SQL, PostgreSQL e Airflow. Nos projetos próprios, uso dados públicos para testar machine learning, streaming e lakehouse.</p>
+    <p class="resumo" lang="en">I work at Radar Saúde, in Florianópolis, Brazil, with Python, SQL, PostgreSQL and Airflow. In my own projects, I use public data to explore machine learning, streaming and lakehouses.</p>
+    <p class="botoes">
+      <a class="botao cheio" href="https://github.com/gbcode98/gbcode98/raw/main/curriculo-gabriel-carlos.pdf"><span lang="pt">Baixar currículo</span><span lang="en">Résumé (in Portuguese)</span></a>
+      <a class="botao" href="https://www.linkedin.com/in/gabriel-carlos-3312b21b9/">LinkedIn</a>
+      <a class="botao" href="https://github.com/gbcode98">GitHub</a>
+    </p>
+    <dl class="numeros">
+      <div><dt><span lang="pt">pipelines de ETL mantidos</span><span lang="en">ETL pipelines maintained</span></dt><dd><span lang="pt">+4.000</span><span lang="en">4,000+</span></dd></div>
+      <div><dt><span lang="pt">municípios atendidos</span><span lang="en">municipalities served</span></dt><dd><span lang="pt">+400</span><span lang="en">400+</span></dd></div>
+      <div><dt><span lang="pt">menos tempo de consulta no PostgreSQL</span><span lang="en">less PostgreSQL query time</span></dt><dd><span lang="pt">80% a 90%</span><span lang="en">80–90%</span></dd></div>
+    </dl>
+  </div>
 </section>
 
+<section id="projetos">
+  <div class="caixa">
+    <h2><span lang="pt">Projetos</span><span lang="en">Projects</span></h2>
 
-<section id="habilidades" class="p-10 text-center" data-aos="fade-up">
-    <h2 class="text-3xl font-bold text-purple-500 glow-text mb-6">Habilidades/Skills</h2>
-    <div class="bg-gray-900 border border-purple-500 p-6 rounded-lg shadow-md hover:shadow-purple-500/50 transition duration-300 max-w-2xl mx-auto">
-        
-        <ul class="text-gray-300 space-y-2 text-lg">
-            <li><i class="fas fa-database text-purple-400 mr-2"></i> Engenharia de Dados</li>
-            <li><i class="fas fa-chart-line text-purple-400 mr-2"></i> Análise de Dados</li>
-            <li><i class="fas fa-table text-purple-400 mr-2"></i> SQL</li>
-            <li><i class="fab fa-python text-purple-400 mr-2"></i> Python</li>
-            <li><i class="fas fa-chart-bar text-purple-400 mr-2"></i> Power BI</li>
-            <li><i class="fab fa-r-project text-purple-400 mr-2"></i> RStudio</li>
-        </ul>
+    <article class="projeto">
+      <a class="foto" href="https://previsao-atraso-voos-gbcode98.streamlit.app"><img src="img/voos.webp" width="1280" height="872" alt="Painel com a chance de atraso de um voo, o risco por horário e a chance de o atraso passar de 1 e de 2 horas" data-en="Dashboard with a flight's delay risk, the risk by departure time and the chance of a delay longer than 1 and 2 hours"></a>
+      <div>
+        <h3><span lang="pt">Meu voo vai atrasar?</span><span lang="en">Will my flight be late?</span></h3>
+        <p lang="pt">Machine learning que estima a chance de um voo doméstico sair com mais de 30 minutos de atraso. Aprendeu com 2,2 milhões de voos da ANAC e usa a previsão do tempo.</p>
+        <p lang="en">Machine learning that estimates the chance of a Brazilian domestic flight leaving more than 30 minutes late. It learned from 2.2 million flights and uses the weather forecast.</p>
+        <p class="destaque" lang="pt">No teste, os 10% de voos com maior risco tiveram <b>2,5 vezes</b> a taxa média de atrasos.</p>
+        <p class="destaque" lang="en">In testing, the 10% of flights with the highest risk were late <b>2.5 times</b> as often as average.</p>
+        <ul class="etiquetas"><li>Python</li><li>LightGBM</li><li>DuckDB</li><li>FastAPI</li><li>Streamlit</li><li>Docker</li></ul>
+        <p class="links"><a href="https://previsao-atraso-voos-gbcode98.streamlit.app"><span lang="pt">Abrir o painel</span><span lang="en">Open the dashboard</span></a> <a href="https://github.com/gbcode98/previsao-atraso-voos"><span lang="pt">Ver o código</span><span lang="en">View the code</span></a></p>
+      </div>
+    </article>
 
-       
-        <div class="my-6 border-t border-purple-500"></div>
+    <article class="projeto">
+      <a class="foto" href="https://github.com/gbcode98/onibus-sp-lakehouse"><img src="img/onibus.webp" width="1120" height="560" loading="lazy" alt="Mapa de São Paulo com milhares de ônibus e o caminho dos últimos 10 minutos de cada um" data-en="Map of São Paulo with thousands of buses and the path each one took in the last 10 minutes"></a>
+      <div>
+        <h3><span lang="pt">Ônibus de SP ao vivo</span><span lang="en">São Paulo buses, live</span></h3>
+        <p lang="pt">Lakehouse de streaming com o GPS dos ônibus de São Paulo. Mostra onde cada um está, a velocidade por região e se o intervalo planejado está sendo cumprido.</p>
+        <p lang="en">Streaming lakehouse with GPS data from São Paulo's buses. It shows where each one is, the speed by region and whether buses keep to the planned interval.</p>
+        <p class="destaque" lang="pt">Quase <b>7 mil ônibus</b> no mapa, com dados novos a cada 30 segundos.</p>
+        <p class="destaque" lang="en">Nearly <b>7,000 buses</b> on the map, with new data every 30 seconds.</p>
+        <ul class="etiquetas"><li>Kafka (Redpanda)</li><li>Spark</li><li>Iceberg</li><li>dbt</li><li>Trino</li><li>Dagster</li></ul>
+        <p class="links"><a href="https://github.com/gbcode98/onibus-sp-lakehouse"><span lang="pt">Ver o código</span><span lang="en">View the code</span></a></p>
+      </div>
+    </article>
 
-        
-        <ul class="text-gray-300 space-y-2 text-lg">
-            <li><i class="fas fa-database text-purple-400 mr-2"></i> Data Engineering</li>
-            <li><i class="fas fa-chart-line text-purple-400 mr-2"></i> Data Analysis</li>
-            <li><i class="fas fa-table text-purple-400 mr-2"></i> SQL</li>
-            <li><i class="fab fa-python text-purple-400 mr-2"></i> Python</li>
-            <li><i class="fas fa-chart-bar text-purple-400 mr-2"></i> Power BI</li>
-            <li><i class="fab fa-r-project text-purple-400 mr-2"></i> RStudio</li>
-        </ul>
-    </div>
+    <article class="projeto">
+      <a class="foto" href="https://github.com/gbcode98/datalake-duckdb"><img src="img/datalake.webp" width="1160" height="532" loading="lazy" alt="Gráficos da carga de energia do Brasil ao lado da temperatura máxima" data-en="Charts of Brazil's electricity load next to the maximum temperature"></a>
+      <div>
+        <h3><span lang="pt">Data lake de energia e clima</span><span lang="en">Energy and weather data lake</span></h3>
+        <p lang="pt">Todo dia, o Airflow baixa dados do ONS, da ANEEL, do IBGE e do Open-Meteo. O DuckDB transforma tudo em camadas bronze, silver e gold, com checagens de qualidade.</p>
+        <p lang="en">Every day, Airflow downloads data from four public sources (ONS, ANEEL, IBGE and Open-Meteo). DuckDB turns it into bronze, silver and gold layers, with quality checks.</p>
+        <p class="destaque" lang="pt">Em 2026, cada grau a mais somou <b>1.731 MW médios</b> à carga do país em dias úteis.</p>
+        <p class="destaque" lang="en">In 2026, each extra degree Celsius added <b>1,731 average MW</b> to the country's load on working days.</p>
+        <ul class="etiquetas"><li>Python</li><li>DuckDB</li><li>Airflow</li><li>S3</li><li>Streamlit</li><li>Plotly</li></ul>
+        <p class="links"><a href="https://github.com/gbcode98/datalake-duckdb"><span lang="pt">Ver o código</span><span lang="en">View the code</span></a></p>
+      </div>
+    </article>
+
+    <h3 class="outros"><span lang="pt">Outros projetos</span><span lang="en">Other projects</span></h3>
+    <ul class="lista">
+      <li><a href="https://github.com/gbcode98/Gatito-PowerBI">Gatito Petshop</a> <span lang="pt">Dashboard em Power BI com faturamento, estoque e perfil dos clientes de um petshop.</span><span lang="en">Power BI dashboard with revenue, stock and customer profile for a pet shop.</span></li>
+      <li><a href="https://github.com/WizardCodeForge/pokemon-status">Pokemon-status</a> <span lang="pt">Métricas do GitHub mostradas como status de Pokémon.</span><span lang="en">GitHub metrics shown as Pokémon stats.</span></li>
+    </ul>
+  </div>
 </section>
 
-<section id="escolaridade" class="p-10 text-center" data-aos="fade-up">
-    <h2 class="text-3xl font-bold text-purple-500 glow-text mb-6">Escolaridade/Education</h2>
-    <div class="bg-gray-900 border border-purple-500 p-6 rounded-lg shadow-md hover:shadow-purple-500/50 transition duration-300 max-w-2xl mx-auto">
-        
-        <p class="text-gray-300 text-lg flex items-center justify-center">
-            <i class="fas fa-graduation-cap text-purple-400 mr-2"></i> Tecnólogo em Gestão da Tecnologia da Informação
-        </p>
-        <p class="text-gray-400 mt-2 text-lg flex items-center justify-center">
-            <i class="fas fa-university text-purple-400 mr-2"></i> Estácio - Instituição de Ensino
-        </p>
-
-        
-        <div class="my-6 border-t border-purple-500"></div>
-
-       
-        <p class="text-gray-300 text-lg flex items-center justify-center">
-            <i class="fas fa-graduation-cap text-purple-400 mr-2"></i> Technologist in Information Technology Management
-        </p>
-        <p class="text-gray-400 mt-2 text-lg flex items-center justify-center">
-            <i class="fas fa-university text-purple-400 mr-2"></i> Estácio - Educational Institution
-        </p>
-    </div>
+<section id="experiencia" class="faixa">
+  <div class="caixa">
+    <h2><span lang="pt">Experiência</span><span lang="en">Experience</span></h2>
+    <ol class="linha">
+      <li class="atual"><span class="quando"><span lang="pt">2025 – atual</span><span lang="en">2025 – present</span></span>
+        <div><h3><span lang="pt">Engenheiro de Dados Sênior</span><span lang="en">Senior Data Engineer</span></h3><p class="onde">Radar Saúde</p>
+        <p lang="pt">Mantenho mais de 4.000 pipelines de ETL em Python e SQL, com Airflow e Cron, e cuido da performance do PostgreSQL.</p><p lang="en">I maintain more than 4,000 ETL pipelines in Python and SQL, with Airflow and Cron, and look after PostgreSQL performance.</p></div></li>
+      <li><span class="quando">2023 – 2025</span>
+        <div><h3><span lang="pt">Engenheiro de Dados Pleno</span><span lang="en">Mid-level Data Engineer</span></h3><p class="onde">Radar Saúde</p>
+        <p lang="pt">ETL de ponta a ponta, dashboards em Power BI, Metabase e Grafana e automações com Python e Rundeck.</p><p lang="en">End-to-end ETL, dashboards in Power BI, Metabase and Grafana, and automation with Python and Rundeck.</p></div></li>
+      <li><span class="quando">2022 – 2023</span>
+        <div><h3><span lang="pt">Engenheiro de Dados Júnior</span><span lang="en">Junior Data Engineer</span></h3><p class="onde">Radar Saúde</p>
+        <p lang="pt">Extração, tratamento e dashboards com dados de prontuários eletrônicos.</p><p lang="en">Extraction, cleaning and dashboards with electronic health record data.</p></div></li>
+      <li><span class="quando">2022</span>
+        <div><h3><span lang="pt">Programador</span><span lang="en">Programmer</span></h3><p class="onde"><span lang="pt">Defensoria Pública de Santa Catarina</span><span lang="en">Public Defender's Office of Santa Catarina</span></p>
+        <p lang="pt">Manutenção da plataforma dos advogados e extrações de dados.</p><p lang="en">Maintained the lawyers' platform and produced data extracts.</p></div></li>
+      <li><span class="quando">2020 – 2021</span>
+        <div><h3><span lang="pt">Estagiário e Cientista de Dados</span><span lang="en">Intern and Data Scientist</span></h3><p class="onde"><span lang="pt">Secretaria Municipal de Saúde de Florianópolis</span><span lang="en">Florianópolis Municipal Health Department</span></p>
+        <p lang="pt">Extração, tratamento e dashboards com dados da rede municipal.</p><p lang="en">Extraction, cleaning and dashboards with data from the city's health network.</p></div></li>
+    </ol>
+    <h2 class="segundo"><span lang="pt">Formação</span><span lang="en">Education</span></h2>
+    <ul class="lista">
+      <li><b><span lang="pt">MBA em Engenharia de Dados</span><span lang="en">MBA in Data Engineering</span></b> <span lang="pt">Estácio, em andamento</span><span lang="en">Estácio, in progress</span></li>
+      <li><b><span lang="pt">Tecnólogo em Gestão da Tecnologia da Informação</span><span lang="en">Technologist degree in IT Management</span></b> <span lang="pt">Estácio, concluído</span><span lang="en">Estácio, completed</span></li>
+    </ul>
+  </div>
 </section>
 
-
-<section id="projetos" class="p-10 text-center" data-aos="fade-up">
-<h2 class="text-3xl font-bold text-purple-500 glow-text">Projetos/Projects</h2>
-<div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 px-4">
-
-    
-    <div class="bg-gray-900 border border-purple-500 p-5 rounded-lg shadow-md hover:shadow-purple-500/50 transition duration-300">
-        <h3 class="text-xl font-semibold text-white flex items-center justify-center">
-            <i class="fas fa-code text-purple-400 mr-2"></i> Pokemon-status
-        </h3>
-        
-        
-        <p class="text-gray-400 mt-2">Projeto para exibir métricas do GitHub em status de Pokémon.</p>
-        
-        
-        <p class="text-gray-500 mt-1">Project to display GitHub metrics as Pokémon status.</p>
-        
-        <a href="https://github.com/WizardCodeForge/pokemon-status" class="text-purple-400 hover:underline mt-2 block">
-            <i class="fab fa-github"></i> GitHub
-        </a>
-    </div>
-
-    
-    <div class="bg-gray-900 border border-purple-500 p-5 rounded-lg shadow-md hover:shadow-purple-500/50 transition duration-300">
-        <h3 class="text-xl font-semibold text-white flex items-center justify-center">
-            <i class="fas fa-spider text-purple-400 mr-2"></i> Crawler-sisab
-        </h3>
-        
-       
-        <p class="text-gray-400 mt-2">Scraper para análise de dados do Sisab.</p>
-        
-        
-        <p class="text-gray-500 mt-1">Scraper for Sisab data analysis.</p>
-        
-        <a href="https://github.com/WizardCodeForge/crawler-sisab" class="text-purple-400 hover:underline mt-2 block">
-            <i class="fab fa-github"></i> GitHub
-        </a>
-    </div>
-
-    
-    <div class="bg-gray-900 border border-purple-500 p-5 rounded-lg shadow-md hover:shadow-purple-500/50 transition duration-300">
-        <h3 class="text-xl font-semibold text-white flex items-center justify-center">
-            <i class="fas fa-chart-bar text-purple-400 mr-2"></i> Gatito-PowerBI
-        </h3>
-        
-        
-        <p class="text-gray-400 mt-2">Dashboard com análises para um Petshop.</p>
-        
-        
-        <p class="text-gray-500 mt-1">Dashboard with analytics for a pet shop.</p>
-        
-        <a href="https://github.com/gbcode98/Gatito-PowerBI" class="text-purple-400 hover:underline mt-2 block">
-            <i class="fab fa-github"></i> GitHub
-        </a>
-    </div>
-
-</div>
+<section id="tecnologias">
+  <div class="caixa">
+    <h2><span lang="pt">Tecnologias</span><span lang="en">Tech stack</span></h2>
+    <dl class="pilha">
+      <div><dt><span lang="pt">Linguagens</span><span lang="en">Languages</span></dt><dd>Python, SQL, PL/pgSQL, R</dd></div>
+      <div><dt><span lang="pt">Bancos de dados</span><span lang="en">Databases</span></dt><dd>PostgreSQL, MySQL, Oracle, MongoDB, SQLite, DuckDB</dd></div>
+      <div><dt><span lang="pt">Engenharia de dados</span><span lang="en">Data engineering</span></dt><dd><span lang="pt">ETL, Airflow, Data Warehouse, modelagem dimensional, Data Lake, Pandas</span><span lang="en">ETL, Airflow, data warehousing, dimensional modeling, data lakes, Pandas</span></dd></div>
+      <div><dt><span lang="pt">BI e visualização</span><span lang="en">BI and visualization</span></dt><dd>Power BI, Metabase, Grafana, Streamlit, Plotly, Excel</dd></div>
+      <div><dt><span lang="pt">Infra e ferramentas</span><span lang="en">Infrastructure and tools</span></dt><dd>Docker, Linux, Git, GitHub Actions, Rundeck, Cron, Azure</dd></div>
+      <div><dt><span lang="pt">Em projetos próprios</span><span lang="en">In my own projects</span></dt><dd>Spark, Kafka (Redpanda), Iceberg, dbt, Trino, Dagster, LightGBM, scikit-learn, FastAPI</dd></div>
+    </dl>
+  </div>
 </section>
 
-
-
-<section id="contato" class="p-10 text-center" data-aos="fade-up">
-<h2 class="text-3xl font-bold text-purple-500 glow-text mb-6">Contato/Contact</h2>
-<div class="bg-gray-900 border border-purple-500 p-6 rounded-lg shadow-md hover:shadow-purple-500/50 transition duration-300 max-w-2xl mx-auto">
-    
-   
-    <p class="text-gray-300 text-lg">Entre em contato comigo pelas redes abaixo:</p>
-    
-    
-    <p class="text-gray-500 text-lg mt-1">
-        Contact me with the links below:</p>
-    
-    <div class="flex justify-center space-x-6 text-3xl text-white mt-4">
-        <a href="https://www.linkedin.com/in/gabriel-carlos-3312b21b9/" target="_blank" class="hover:text-blue-400">
-            <i class="fa-brands fa-linkedin"></i>
-        </a>
-        <a href="mailto:gabrielcarloscontas98@gmail.com" class="hover:text-gray-400">
-            <i class="fa-solid fa-envelope"></i>
-        </a>
-        <a href="https://github.com/gbcode98" target="_blank" class="hover:text-gray-400">
-            <i class="fa-brands fa-github"></i>
-        </a>
-        <a href="https://www.instagram.com/gabrieru98" target="_blank" class="hover:text-pink-400">
-            <i class="fa-brands fa-instagram"></i>
-        </a>
-    </div>
-</div>
+<section id="contato" class="faixa">
+  <div class="caixa">
+    <h2><span lang="pt">Vamos conversar sobre dados</span><span lang="en">Let's talk about data</span></h2>
+    <p><a class="email" href="mailto:gabrielcarloscontas98@gmail.com">gabrielcarloscontas98@gmail.com</a></p>
+    <p class="botoes">
+      <a class="botao" href="https://www.linkedin.com/in/gabriel-carlos-3312b21b9/">LinkedIn</a>
+      <a class="botao" href="https://github.com/gbcode98">GitHub</a>
+      <a class="botao" href="https://www.instagram.com/gabrieru98">Instagram</a>
+    </p>
+  </div>
 </section>
+</main>
 
-    <script>
-        AOS.init();
-        particlesJS("particles-js", {
-            particles: {
-                number: { value: 100 },
-                color: { value: "#800080" },
-                shape: { type: "circle" },
-                opacity: { value: 0.5, random: true },
-                size: { value: 3, random: true },
-                move: { speed: 2, direction: "none", random: true }
-            },
-            interactivity: {
-                events: {
-                    onhover: { enable: true, mode: "repulse" }
-                }
-            }
-        });
-    </script>
-
-<footer class="p-5 text-center bg-black text-white mt-10">
-    <p>&copy; 2025 Meu Portfólio gbcode98. Todos os direitos reservados.</p>
-</footer>
+<footer><div class="caixa">© 2026 Gabriel Carlos</div></footer>
+<script src="site.js"></script>
 </body>
 </html>
